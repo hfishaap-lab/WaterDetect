@@ -13,12 +13,23 @@ window.addEventListener("scroll", function () {
 });
 
 // Active nav link
-document.querySelectorAll(".nav-link").forEach((link) => {
+document.querySelectorAll(".nav-link:not(.dropdown-toggle)").forEach((link) => {
   link.addEventListener("click", function () {
     document
       .querySelectorAll(".nav-link")
       .forEach((l) => l.classList.remove("active"));
     this.classList.add("active");
+  });
+});
+
+// Auto close mobile navbar when dropdown item is clicked
+document.querySelectorAll(".dropdown-item").forEach((item) => {
+  item.addEventListener("click", function () {
+    const navbarCollapse = document.getElementById("navbarContent");
+    if (navbarCollapse && navbarCollapse.classList.contains("show")) {
+      const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+      if (bsCollapse) bsCollapse.hide();
+    }
   });
 });
 
@@ -39,7 +50,7 @@ if (navbarCollapse && toggler) { // Cek keberadaan elemen
 // ================= HISTORY STORAGE =================
 
 let historyData = JSON.parse(
-  localStorage.getItem("aircek_history") || "[]"
+  localStorage.getItem("waterdetect_history") || "[]"
 );
 
 function saveToHistory(query, response, status) {
@@ -54,13 +65,13 @@ function saveToHistory(query, response, status) {
   historyData.unshift(entry);
   if (historyData.length > 20) historyData.pop();
 
-  localStorage.setItem("aircek_history", JSON.stringify(historyData));
+  localStorage.setItem("waterdetect_history", JSON.stringify(historyData));
   updateHistoryDisplay();
 }
 
 function clearHistory() {
   if (confirm("Apakah Anda yakin ingin menghapus semua riwayat analisis?")) {
-    localStorage.removeItem("aircek_history");
+    localStorage.removeItem("waterdetect_history");
     historyData = [];
     updateHistoryDisplay();
     showToast("Riwayat berhasil dihapus", "success");
@@ -583,7 +594,7 @@ Ketik "apa itu [parameter]" untuk penjelasan detail, contoh: "apa itu pH"`;
 // ================= FUNGSI PEMBANTU =================
 
 function generateDefaultResponse() {
- return `AIR-AI Enhanced siap membantu!
+ return `Water Detect Konsul siap membantu!
 
 Contoh input multi-parameter:
 • "pH 7.5, TDS 300, air jernih"

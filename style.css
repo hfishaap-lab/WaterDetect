@@ -8,7 +8,8 @@
       body {
         padding-top: 80px;
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        background: url('bg.jpg') no-repeat center center fixed;
+        background-size: cover;
         overflow-x: hidden;
       }
 
@@ -102,20 +103,51 @@
         transform: translateY(-2px);
       }
 
+      /* Dropdown Menu - Glassmorphism */
+      .navbar-aquacheck .dropdown-menu {
+        background: rgba(13, 71, 161, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        padding: 10px;
+        margin-top: 10px;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .navbar-aquacheck .dropdown-item {
+        color: rgba(255, 255, 255, 0.9);
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        transition: all 0.25s ease;
+      }
+
+      .navbar-aquacheck .dropdown-item:hover,
+      .navbar-aquacheck .dropdown-item:focus {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        transform: translateX(4px);
+      }
+
       section {
         scroll-margin-top: 90px;
         min-height: 100vh;
         padding: 60px 0;
       }
 
-      /* Chatbot Card */
+      /* Chatbot Card - Glassmorphism */
       .chatbot-card {
         width: 100%;
         max-width: 700px;
         margin: 0 auto;
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-radius: 24px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
         overflow: hidden;
         animation: slideInLeft 0.8s ease;
       }
@@ -132,12 +164,15 @@
       }
 
       .chatbot-header {
-        background: linear-gradient(135deg, #1a73e8, #0d47a1);
+        background: linear-gradient(135deg, rgba(26, 115, 232, 0.85), rgba(13, 71, 161, 0.85));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         padding: 20px;
         color: white;
         text-align: center;
         position: relative;
         overflow: hidden;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
       }
 
       .chatbot-header::before {
@@ -171,12 +206,15 @@
         font-size: 1.3rem;
         position: relative;
         z-index: 1;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
       }
 
       .chatbot-body {
         height: 400px;
         padding: 20px;
-        background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         overflow-y: auto;
         display: flex;
         flex-direction: column;
@@ -188,12 +226,12 @@
       }
 
       .chatbot-body::-webkit-scrollbar-track {
-        background: #f1f1f1;
+        background: rgba(255, 255, 255, 0.2);
         border-radius: 10px;
       }
 
       .chatbot-body::-webkit-scrollbar-thumb {
-        background: #1a73e8;
+        background: rgba(26, 115, 232, 0.6);
         border-radius: 10px;
       }
 
@@ -219,43 +257,51 @@
       }
 
       .bubble.bot {
-        background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
-        color: #1a73e8;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #0d47a1;
+        border: 1px solid rgba(255, 255, 255, 0.6);
         border-bottom-left-radius: 6px;
-        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.15);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       }
 
       .bubble.user {
-        background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+        background: linear-gradient(135deg, rgba(26, 115, 232, 0.9) 0%, rgba(13, 71, 161, 0.9) 100%);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         color: white;
         margin-left: auto;
+        border: 1px solid rgba(255, 255, 255, 0.3);
         border-bottom-right-radius: 6px;
-        box-shadow: 0 4px 12px rgba(13, 71, 161, 0.3);
+        box-shadow: 0 4px 16px rgba(13, 71, 161, 0.25);
       }
 
       .chatbot-input {
         display: flex;
         padding: 16px;
-        border-top: 2px solid #e9ecef;
-        background: #fff;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         gap: 10px;
       }
 
       .chatbot-input input {
         flex: 1;
-        border: 2px solid #e9ecef;
+        border: 1px solid rgba(255, 255, 255, 0.4);
         padding: 12px 16px;
         outline: none;
         font-size: 14px;
-        background: #f8f9fa;
+        background: rgba(255, 255, 255, 0.7);
         border-radius: 14px;
         transition: all 0.3s ease;
       }
 
       .chatbot-input input:focus {
         border-color: #1a73e8;
-        background: white;
-        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
       }
 
       .chatbot-input button {
@@ -273,12 +319,15 @@
         box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
       }
 
-      /* AI Info Card */
+      /* AI Info Card - Glassmorphism */
       .ai-info-card {
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-radius: 24px;
         padding: 30px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         animation: slideInRight 0.8s ease;
         height: 100%;
       }
@@ -295,11 +344,12 @@
       }
 
       .ai-info-card h4 {
-        color: #1a73e8;
+        color: #0d47a1;
         font-weight: 700;
         margin-bottom: 20px;
         position: relative;
         padding-bottom: 10px;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
       }
 
       .ai-info-card h4::after {
@@ -319,6 +369,7 @@
       .ai-info-card li {
         margin-bottom: 12px;
         font-size: 14px;
+        color: #1a1a2e;
         transition: transform 0.3s ease;
       }
 
@@ -328,11 +379,15 @@
 
       .ai-note {
         margin-top: 20px;
-        background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         padding: 16px;
         border-radius: 16px;
         font-size: 14px;
-        border-left: 4px solid #1a73e8;
+        border-left: 4px solid rgba(26, 115, 232, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-left: 4px solid rgba(26, 115, 232, 0.7);
       }
 
       /* Upload Box */
@@ -342,16 +397,19 @@
       }
 
       .upload-area {
-        border: 3px dashed #1a73e8;
+        border: 2px dashed rgba(26, 115, 232, 0.5);
         border-radius: 18px;
         padding: 30px;
         cursor: pointer;
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         transition: all 0.3s ease;
       }
 
       .upload-area:hover {
-        background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+        background: rgba(255, 255, 255, 0.35);
+        border-color: rgba(26, 115, 232, 0.8);
         transform: scale(1.02);
       }
 
@@ -379,13 +437,16 @@
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
       }
 
-      /* History Section */
+      /* History Section - Glassmorphism */
       .history-card {
-        background: white;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
         padding: 25px;
         margin-bottom: 20px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 8px 24px rgba(31, 38, 135, 0.12);
         transition: all 0.3s ease;
         animation: slideUp 0.6s ease;
       }
@@ -403,7 +464,8 @@
 
       .history-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        background: rgba(255, 255, 255, 0.38);
+        box-shadow: 0 12px 32px rgba(31, 38, 135, 0.2);
       }
 
       .history-header {
@@ -412,7 +474,7 @@
         align-items: center;
         margin-bottom: 15px;
         padding-bottom: 15px;
-        border-bottom: 2px solid #e9ecef;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
       }
 
       .history-date {
@@ -437,7 +499,7 @@
         color: #721c24;
       }
 
-      /* Solusi Air Section */
+      /* Solusi Air Section - Glassmorphism */
       .solution-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -446,10 +508,13 @@
       }
 
       .solution-card {
-        background: white;
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
         padding: 30px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
         transition: all 0.4s ease;
         position: relative;
         overflow: hidden;
@@ -473,13 +538,18 @@
 
       .solution-card:hover {
         transform: translateY(-10px);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 15px 40px rgba(31, 38, 135, 0.25);
+        border-color: rgba(255, 255, 255, 0.6);
       }
 
       .solution-icon {
         width: 70px;
         height: 70px;
-        background: linear-gradient(135deg, #e8f0fe 0%, #d2e3fc 100%);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -487,36 +557,78 @@
         margin-bottom: 20px;
         color: #1a73e8;
         font-size: 32px;
+        box-shadow: 0 4px 15px rgba(26, 115, 232, 0.15);
       }
 
       .solution-title {
         font-size: 1.3rem;
         font-weight: 700;
-        color: #1a73e8;
+        color: #0d47a1;
         margin-bottom: 15px;
       }
 
-      /* Tentang Section */
+      .solution-tips-box {
+        background: rgba(255, 255, 255, 0.25) !important;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        border-left: 5px solid #1a73e8 !important;
+        box-shadow: 0 8px 24px rgba(31, 38, 135, 0.15);
+        color: #0a2540;
+      }
+
+      /* Tentang Section - Glassmorphism */
       .about-section {
-        background: white;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
         padding: 50px;
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
         margin-top: 30px;
       }
 
       .feature-box {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         padding: 25px;
         border-radius: 16px;
         margin-bottom: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
         border-left: 4px solid #1a73e8;
         transition: all 0.3s ease;
       }
 
       .feature-box:hover {
         transform: translateX(10px);
+        background: rgba(255, 255, 255, 0.45);
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .about-section .card {
+        background: rgba(255, 255, 255, 0.3) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+      }
+
+      .about-section .card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.45) !important;
+        box-shadow: 0 8px 24px rgba(26, 115, 232, 0.2) !important;
+      }
+
+      .about-standards {
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 16px;
       }
 
       .feature-icon {
@@ -549,7 +661,8 @@
       .section-title {
         font-size: 2.5rem;
         font-weight: 700;
-        color: #1a73e8;
+        color: #0d47a1;
+        text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
         margin-bottom: 15px;
         position: relative;
         display: inline-block;
@@ -568,8 +681,10 @@
       }
 
       .section-subtitle {
-        color: #6c757d;
+        color: #1a365d;
+        font-weight: 500;
         font-size: 1.1rem;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
       }
 
       /* Responsive */
